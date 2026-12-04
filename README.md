@@ -1,6 +1,6 @@
 # Метафорическое тело эмоций
 
-![Uploading harry-potter-icon.jpg…]()
+<img width="1200" height="1200" alt="harry-potter-icon" src="https://github.com/user-attachments/assets/4ffe3e6a-b0f4-4478-b6c6-6fcbb6a6ec9b" />
 
 ## Название проекта
 
