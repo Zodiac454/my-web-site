@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Исследование метафор частей тела в романах Дж. К. Роулинг о Гарри Поттере: как через лицо, голову, желудок, сердце, грудь и ноги передаются эмоции.">
+  <meta name="keywords" content="метафора, части тела, эмоции, Гарри Поттер, лингвистика, веб-сайт">
+  <meta name="author" content="Учебный проект">
+  <title>Метафорическое тело эмоций</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <a class="skip-link" href="#organs" data-ru="Перейти к содержанию" data-en="Skip to content">
+    Перейти к содержанию
+  </a>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container">
+      <p class="header__eyebrow" data-ru="Исследование · Дж. К. Роулинг" data-en="Research · J. K. Rowling">
+        Исследование · Дж. К. Роулинг
+      </p>
+      <h1 class="header__title" data-ru="Метафорическое тело эмоций" data-en="The Metaphorical Body of Emotions">
+        Метафорическое тело эмоций
+      </h1>
+      <p
+        class="header__subtitle"
+        data-ru="использование частей тела в передаче душевных состояний в английском языке"
+        data-en="how body parts convey emotional states in English"
+      >
+        использование частей тела в передаче душевных состояний в английском языке
+      </p>
+
+      <nav
+        class="toolbar"
+        aria-label="Управление сайтом"
+        data-aria-ru="Управление сайтом"
+        data-aria-en="Site controls"
+      >
+        <button class="toolbar__btn" type="button" data-modal="about" data-ru="ℹ️ О проекте" data-en="ℹ️ About">
+          ℹ️ О проекте
+        </button>
+        <button class="toolbar__btn" type="button" data-modal="feedback" data-ru="✉️ Обратная связь" data-en="✉️ Feedback">
+          ✉️ Обратная связь
+        </button>
+        <button class="toolbar__btn" type="button" data-action="toggle-lang" aria-pressed="false">
+          EN English
+        </button>
+        <a
+          class="toolbar__btn"
+          href="https://docs.google.com/document/d/1WrMuBS1FWpzrXZ2TnGs1gtF_cVvHl3O6/edit?usp=sharing&ouid=112364124388248612402&rtpof=true&sd=true"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-ru="📄 Первоисточник"
+          data-en="📄 Source"
+        >
+          📄 Первоисточник
+        </a>
+        <button
+          class="toolbar__btn toolbar__btn--accent"
+          type="button"
+          data-action="toggle-theme"
+          aria-label="Включить тёмную тему"
+          aria-pressed="false"
+        >
+          ☀️
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Карточки органов. Содержимое собирает script.js -->
+  <main class="main">
+    <section class="organs" id="organs" aria-labelledby="organs-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="organs-title" data-ru="Части тела" data-en="Body parts">
+          Части тела
+        </h2>
+        <div class="organs__grid" id="organs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container">
+      <p
+        class="footer__text"
+        data-ru="© 2026 · Учебный проект по метафорам частей тела · HTML, CSS, JavaScript"
+        data-en="© 2026 · School project on body-part metaphors · HTML, CSS, JavaScript"
+      >
+        © 2026 · Учебный проект по метафорам частей тела · HTML, CSS, JavaScript
+      </p>
+      <p
+        class="footer__note"
+        data-ru="Сайт создан как интерактивное приложение к исследованию душевных состояний в английском языке."
+        data-en="The site is an interactive companion to a study of emotional states in English."
+      >
+        Сайт создан как интерактивное приложение к исследованию душевных состояний в английском языке.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Сюда script.js вставляет модальные окна органов и «О проекте» -->
+  <div id="modals"></div>
+
+  <!-- Модальное окно «Обратная связь» -->
+  <section
+    class="modal"
+    id="feedback"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="feedback-title"
+  >
+    <div class="modal__overlay" data-close></div>
+
+    <div class="modal__dialog modal__dialog--narrow">
+      <button
+        class="modal__close"
+        type="button"
+        data-close
+        aria-label="Закрыть окно"
+        data-aria-ru="Закрыть окно"
+        data-aria-en="Close window"
+      >
+        &times;
+      </button>
+
+      <h2 class="modal__title" id="feedback-title" data-ru="Обратная связь" data-en="Feedback">
+        Обратная связь
+      </h2>
+      <p
+        class="modal__text"
+        data-ru="Нашли ошибку или хотите что-то предложить? Напишите нам."
+        data-en="Found a mistake or have a suggestion? Write to us."
+      >
+        Нашли ошибку или хотите что-то предложить? Напишите нам.
+      </p>
+
+      <form class="form" id="feedback-form" novalidate>
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="feedback-name" data-ru="Имя" data-en="Name">Имя</label>
+            <input
+              class="form__input"
+              id="feedback-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Айгерим"
+              data-ph-ru="Айгерим"
+              data-ph-en="Aigerim"
+            >
+            <p class="form__error" data-error-for="name"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="feedback-email" data-ru="Email" data-en="Email">Email</label>
+            <input
+              class="form__input"
+              id="feedback-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+            >
+            <p class="form__error" data-error-for="email"></p>
+          </div>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="feedback-message" data-ru="Сообщение" data-en="Message">Сообщение</label>
+          <textarea
+            class="form__input form__input--area"
+            id="feedback-message"
+            name="message"
+            rows="4"
+            placeholder="Ваш отзыв или предложение…"
+            data-ph-ru="Ваш отзыв или предложение…"
+            data-ph-en="Your feedback or suggestion…"
+          ></textarea>
+          <p class="form__error" data-error-for="message"></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__checkbox">
+            <input type="checkbox" name="consent">
+            <span data-ru="Согласен на обработку данных" data-en="I agree to data processing">
+              Согласен на обработку данных
+            </span>
+          </label>
+          <p class="form__error" data-error-for="consent"></p>
+        </div>
+
+        <button class="form__submit" type="submit" data-ru="Отправить" data-en="Send">Отправить</button>
+      </form>
+
+      <div class="form__success" data-success hidden>
+        <p data-ru="Спасибо! Сообщение сохранено." data-en="Thank you! Your message has been saved.">
+          Спасибо! Сообщение сохранено.
+        </p>
+        <button class="form__submit" type="button" data-close data-ru="Закрыть" data-en="Close">Закрыть</button>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">Для работы сайта нужен JavaScript: он собирает карточки и открывает окна.</p>
+  </noscript>
+
+  <!-- Один обычный скрипт: без модулей и без загрузки JSON -->
+  <script src="script.js"></script>
+</body>
+</html>
