@@ -1,9 +1,5 @@
-/* ==========================================================================
-   Метафорическое тело эмоций — стили сайта
-   переменные, база, карточки, модальные окна, форма, адаптив.
-   ========================================================================== */
-
-/* Переменные */
+/* 1. Переменные
+   Светлая тема — значения по умолчанию; тёмная переопределяет их ниже. */
 :root {
   --bg: #f3f4f6;
   --surface: #ffffff;
@@ -19,6 +15,8 @@
   --btn-bg: #e5e7eb;
   --btn-bg-hover: #d1d5db;
   --error: #b91c1c;
+  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --section-alt: #ffffff;
 
   --radius: 8px;
   --radius-lg: 12px;
@@ -29,6 +27,7 @@
   --transition: 0.25s ease;
 }
 
+/* Тёмная тема: те же переменные с другими значениями, включается через body[data-theme] */
 body[data-theme="dark"] {
   --bg: #111827;
   --surface: #1f2937;
@@ -44,9 +43,11 @@ body[data-theme="dark"] {
   --btn-bg: #374151;
   --btn-bg-hover: #4b5563;
   --error: #fca5a5;
+  --topbar-bg: rgba(17, 24, 39, 0.88);
+  --section-alt: #1f2937;
 }
 
-/* База */
+/* 2. База: сброс и общие стили элементов */
 *,
 *::before,
 *::after {
@@ -60,7 +61,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--text);
@@ -102,18 +103,7 @@ textarea {
   margin: 0 auto;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
+/* Ссылка «Перейти к содержанию» спрятана над экраном и выезжает при фокусе с клавиатуры */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -130,6 +120,7 @@ textarea {
   top: 1rem;
 }
 
+/* Плашка для браузеров с отключённым JavaScript: карточки без него не построятся */
 .noscript {
   position: fixed;
   right: 0;
@@ -143,9 +134,103 @@ textarea {
   background-color: #b91c1c;
 }
 
-/* 3. Шапка */
+/* 3. Верхняя панель и шапка (hero) */
+
+/* Закреплённая панель: логотип, якорное меню и переключатели */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.brand:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.brand__logo {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  background-color: #ffffff;
+  border-radius: 9px;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand__text {
+  font-size: 0.95rem;
+}
+
+/* На узких экранах меню переносится на вторую строку и прокручивается по горизонтали */
+.topnav {
+  order: 3;
+  display: flex;
+  flex-basis: 100%;
+  gap: 0.25rem;
+  padding-bottom: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topnav__link {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 999px;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.topnav__link:hover,
+.topnav__link.is-active {
+  color: var(--text);
+  background-color: var(--accent-soft);
+}
+
+.topnav__link.is-active {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.topnav__link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.topbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .header {
-  padding: 3rem 0 1.5rem;
+  padding: 2.75rem 0 2rem;
   text-align: center;
 }
 
@@ -218,13 +303,27 @@ textarea {
   background-color: var(--accent-dark);
 }
 
+.toolbar__btn--primary {
+  color: #ffffff;
+  background-color: var(--accent);
+}
+
+.toolbar__btn--primary:hover {
+  background-color: var(--accent-dark);
+}
+
+.toolbar__btn--compact {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+}
+
 /* 5. Сетка карточек */
 .main {
-  padding-bottom: 3rem;
+  padding-bottom: 0;
 }
 
 .organs {
-  padding: 1.5rem 0 2rem;
+  padding: 3.5rem 0;
 }
 
 .organs__grid {
@@ -308,7 +407,8 @@ html[lang="en"] .modal__title-en {
   display: none;
 }
 
-/* 6. Модальные окна */
+/* 6. Модальные окна
+   .modal по умолчанию скрыт, класс .modal--open показывает его и включает анимацию появления. */
 .modal {
   position: fixed;
   inset: 0;
@@ -325,6 +425,7 @@ html[lang="en"] .modal__title-en {
   animation: fade-in 0.25s ease;
 }
 
+/* Затемнение на весь экран: лежит под диалогом и закрывает окно по клику */
 .modal__overlay {
   position: fixed;
   inset: 0;
@@ -348,6 +449,7 @@ html[lang="en"] .modal__title-en {
   max-width: 560px;
 }
 
+/* Кнопка закрытия остаётся на виду при прокрутке длинного окна (position: sticky) */
 .modal__close {
   position: sticky;
   top: 0;
@@ -437,6 +539,7 @@ html[lang="en"] .modal__title-en {
   vertical-align: middle;
 }
 
+/* pre-line сохраняет переносы строк и списки из текста анализа, собранного в script.js */
 .modal__analysis {
   margin: 0;
   color: var(--text-soft);
@@ -595,6 +698,7 @@ html[lang="en"] .modal__title-en {
   resize: vertical;
 }
 
+/* Красная рамка у поля с ошибкой; атрибут aria-invalid выставляет script.js */
 .form__input[aria-invalid="true"] {
   border-color: var(--error);
 }
@@ -657,7 +761,263 @@ html[lang="en"] .modal__title-en {
   margin: 0;
 }
 
-/* 10. Анимации */
+/* 10. Лендинг-блоки: секции, цифры, преимущества, методика, призыв к действию */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section--alt {
+  background-color: var(--section-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section__head {
+  max-width: 46rem;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+
+.section__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.section__lead {
+  margin: 0.75rem auto 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  color: var(--text-soft);
+}
+
+/* Якоря не прячутся под закреплённой панелью */
+#study,
+#organs,
+#method,
+#contact {
+  scroll-margin-top: 7.25rem;
+}
+
+/* Цифры исследования под кнопками первого экрана */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 52rem;
+  padding: 0;
+  margin: 2rem auto 0;
+  list-style: none;
+}
+
+.stats__item {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  align-items: center;
+  max-width: 14rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.stats__value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.stats__label {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Сетка карточек «О исследовании» */
+.features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.feature {
+  padding: 1.4rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.feature:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.feature__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.4rem;
+  background-color: var(--accent-soft);
+  border-radius: var(--radius);
+}
+
+.feature__title {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.feature__text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-soft);
+}
+
+/* Сетка карточек «Методика» */
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.method-card {
+  padding: 1.35rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.method-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.method-card__num {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.method-card__title {
+  margin: 0.65rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.method-card__text {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-soft);
+}
+
+/* Блок призыва к действию в конце страницы */
+.cta {
+  padding: 3.75rem 0;
+  color: #ffffff;
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+.cta__inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cta__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cta__text {
+  margin: 0.75rem auto 1.5rem;
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.6rem;
+  font-weight: 700;
+  color: #3730a3;
+  background-color: #ffffff;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(17, 24, 39, 0.25);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cta__btn:hover {
+  box-shadow: 0 14px 30px rgba(17, 24, 39, 0.3);
+  transform: translateY(-2px);
+}
+
+.cta__btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* 11. Анимации появления при прокрутке.
+   Класс .js ставится в <head>; без JavaScript элементы остаются видимыми. */
+.js .reveal {
+  opacity: 0;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  animation: reveal-up 0.6s ease var(--reveal-delay, 0s) backwards;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 12. Анимации: плавное появление затемнения и самого окна */
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -674,11 +1034,18 @@ html[lang="en"] .modal__title-en {
   }
 }
 
-/* 11. Адаптив */
+/* 13. Адаптив */
+
+/* Планшеты: две колонки карточек, метафоры выстраиваются в строку */
 @media (min-width: 640px) {
   .organs__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
+  }
+
+  .features,
+  .method-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .modal__head {
@@ -709,10 +1076,46 @@ html[lang="en"] .modal__title-en {
   }
 }
 
+/* Панель навигации в одну строку */
+@media (min-width: 860px) {
+  .topbar__inner {
+    flex-wrap: nowrap;
+    min-height: 4rem;
+    padding: 0.5rem 0;
+  }
+
+  .topnav {
+    order: 2;
+    flex-basis: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .topbar__controls {
+    order: 3;
+  }
+
+  #study,
+  #organs,
+  #method,
+  #contact {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Компьютеры: три колонки и увеличенные иконки */
 @media (min-width: 1024px) {
   .organs__grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.75rem;
+  }
+
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .method-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .organ-card {
@@ -725,6 +1128,14 @@ html[lang="en"] .modal__title-en {
   }
 }
 
+/* Узкие экраны: в панели остаётся только логотип, чтобы поместились переключатели */
+@media (max-width: 639px) {
+  .brand__text {
+    display: none;
+  }
+}
+
+/* Телефоны: компактные отступы, кнопки и окна */
 @media (max-width: 480px) {
   .container {
     width: 92%;
@@ -756,6 +1167,7 @@ html[lang="en"] .modal__title-en {
   }
 }
 
+/* Убираем анимации и плавную прокрутку для тех, кому движение мешает */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -767,5 +1179,14 @@ html[lang="en"] .modal__title-en {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* Контент с анимацией появления показываем сразу, без задержек */
+  .js .reveal {
+    opacity: 1;
+  }
+
+  .js .reveal.is-visible {
+    animation: none;
   }
 }

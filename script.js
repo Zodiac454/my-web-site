@@ -1,15 +1,13 @@
-/* ==========================================================================
-   Метафорическое тело эмоций — вся логика сайта.
-   Один обычный скрипт: данные лежат прямо здесь, без fetch и без модулей.
-   ========================================================================== */
-
-/* 1. Данные исследования: 6 органов и 31 метафора */
+/* 1. Данные исследования: 6 органов и 31 метафора.
+   У каждого органа: id, названия (ru/en), картинка, описание, общий анализ (analysis)
+   и массив metaphors. Поля метафоры: quote (цитата), emotion, imagery, structure,
+   concept, type, frequency и image (иллюстрация). */
 const organs = [
   {
     "id": "face",
     "name": "Лицо",
     "englishName": "Face",
-    "image": "images/organ-1.png",
+    "image": "images/organ-1.webp",
     "description": {
       "ru": "Центр выражения эмоций через физиологические реакции",
       "en": "Center of emotional expression through physiological reactions"
@@ -23,7 +21,7 @@ const organs = [
         "concept": "Физиологическое обоснование: при волнении учащается сердцебиение, кровь приливает к лицу, вызывая ощущение жара.",
         "type": "Сенсорная (тепло → эмоция), физиологическая.",
         "frequency": "Распространённая",
-        "image": "images/metaphor-1-1.png"
+        "image": "images/metaphor-1-1.webp"
       },
       {
         "quote": "... feeling distinctly hot in the face. (Rowling, 1998: 21)",
@@ -33,7 +31,7 @@ const organs = [
         "concept": "Жар в лице ассоциируется с физиологической реакцией на смущение или неловкость.",
         "type": "Сенсорная (температура → эмоция), физиологическая.",
         "frequency": "Распространённая",
-        "image": "images/metaphor-1-2.png"
+        "image": "images/metaphor-1-2.webp"
       },
       {
         "quote": "Now it felt as though cold hands were slapping his face. (Rowling, 1998: 57)",
@@ -43,7 +41,7 @@ const organs = [
         "concept": "Физическое ощущение холода часто ассоциируется с испугом или внезапной тревогой.",
         "type": "Сенсорная (холод → эмоция), сравнительная.",
         "frequency": "Средняя",
-        "image": "images/metaphor-1-3.png"
+        "image": "images/metaphor-1-3.webp"
       }
     ],
     "analysis": {
@@ -55,7 +53,7 @@ const organs = [
     "id": "head",
     "name": "Голова/Мозг",
     "englishName": "Head/Brain",
-    "image": "images/organ-2.png",
+    "image": "images/organ-2.webp",
     "description": {
       "ru": "Центр умственного и эмоционального напряжения",
       "en": "Center of mental and emotional tension"
@@ -69,7 +67,7 @@ const organs = [
         "concept": "Глагол 'screw up' в прямом смысле означает 'закручивать', что символизирует напряжение и скованность мыслительного процесса.",
         "type": "Материальная (закручивание → эмоция), гиперболическая.",
         "frequency": "Средняя",
-        "image": "images/metaphor-2-1.png"
+        "image": "images/metaphor-2-1.webp"
       },
       {
         "quote": "His head felt as though it was about to split in two. (Rowling, 1999: 248)",
@@ -79,7 +77,7 @@ const organs = [
         "concept": "Метафора гиперболизирует ощущение перегрузки, когда эмоции выходят из-под контроля.",
         "type": "Материальная (разделение → эмоция), гиперболическая.",
         "frequency": "Распространённая",
-        "image": "images/metaphor-2-2.png"
+        "image": "images/metaphor-2-2.webp"
       }
     ],
     "analysis": {
@@ -91,7 +89,7 @@ const organs = [
     "id": "stomach",
     "name": "Желудок",
     "englishName": "Stomach",
-    "image": "images/organ-3.png",
+    "image": "images/organ-3.webp",
     "description": {
       "ru": "Центр переваривания эмоций",
       "en": "Center of digesting emotions"
@@ -105,7 +103,7 @@ const organs = [
         "concept": "В английском языке тревога часто передаётся через холод.",
         "type": "Сенсорная (холод → эмоция), сравнительная",
         "frequency": "Авторская",
-        "image": "images/metaphor-3-1.png"
+        "image": "images/metaphor-3-1.webp"
       },
       {
         "quote": "... feeling as though there was a golf-ball stuck in his throat (Rowling, 2000: 424)",
@@ -115,7 +113,7 @@ const organs = [
         "concept": "Русский аналог — 'ком в горле', но в английском варианте акцент на твёрдости объекта, что усиливает физический дискомфорт.",
         "type": "Сенсорная (физическое ощущение → эмоция), сравнительная",
         "frequency": "Редкая",
-        "image": "images/metaphor-3-2.png"
+        "image": "images/metaphor-3-2.webp"
       },
       {
         "quote": "He felt as though the bottom had dropped out of his stomach (Rowling, 1997: 371)",
@@ -125,7 +123,7 @@ const organs = [
         "concept": "В русском языке нет точного аналога, но схожий эффект передаёт выражение 'сердце ушло в пятки'.",
         "type": "Гиперболическая, сравнительная",
         "frequency": "Редкая",
-        "image": "images/metaphor-3-3.png"
+        "image": "images/metaphor-3-3.webp"
       },
       {
         "quote": "He felt the excitement drain out of him as though someone had just pulled a plug in his stomach (Rowling, 2000: 403)",
@@ -135,7 +133,7 @@ const organs = [
         "concept": "В русском языке эмоции редко сравнивают с жидкостью, но можно привести аналог — 'как выжали', передающий ощущение усталости и опустошённости.",
         "type": "Метонимическая (жидкость → эмоция), сравнительная",
         "frequency": "Редкая",
-        "image": "images/metaphor-3-4.png"
+        "image": "images/metaphor-3-4.webp"
       },
       {
         "quote": "There was a leaden feeling in his stomach… (Rowling, 2000: 134)",
@@ -145,7 +143,7 @@ const organs = [
         "concept": "Русский аналог — 'на душе как камень', что также подчёркивает физическую тяжесть эмоций.",
         "type": "Сенсорная (вес → эмоция), устойчивая",
         "frequency": "Распространённая",
-        "image": "images/metaphor-3-5.png"
+        "image": "images/metaphor-3-5.webp"
       },
       {
         "quote": "As he said it, his stomach flooded with a wave of molten panic (Rowling, 2000: 280)",
@@ -155,7 +153,7 @@ const organs = [
         "concept": "В русском языке есть похожая концепция 'паника накрыла', но английский вариант усиливает эффект через образ жара.",
         "type": "Сенсорная (жидкость/температура → эмоция), гиперболическая",
         "frequency": "Распространённая",
-        "image": "images/metaphor-3-6.png"
+        "image": "images/metaphor-3-6.webp"
       },
       {
         "quote": "A large, dead weight seemed to fall through Harry's chest into his stomach (Rowling, 2000: 425)",
@@ -165,7 +163,7 @@ const organs = [
         "concept": "Используется для описания эмоционального потрясения через ощущение физической тяжести.",
         "type": "Материальная (вес → эмоция), гиперболическая",
         "frequency": "Распространённая",
-        "image": "images/metaphor-3-7.png"
+        "image": "images/metaphor-3-7.webp"
       },
       {
         "quote": "His stomach slipped several notches (Rowling, 2000: 546)",
@@ -175,7 +173,7 @@ const organs = [
         "concept": "Подчеркивает внезапное усиление страха, показывая его измеримость.",
         "type": "Пространственная (изменение положения → эмоция)",
         "frequency": "Редкая",
-        "image": "images/metaphor-3-8.png"
+        "image": "images/metaphor-3-8.webp"
       },
       {
         "quote": "He felt a chill in his stomach (Rowling, 2000: 610)",
@@ -185,7 +183,7 @@ const organs = [
         "concept": "Связывает физическое ощущение холода с интуитивным предчувствием опасности.",
         "type": "Сенсорная (температура → эмоция), метонимическая",
         "frequency": "Устойчивая",
-        "image": "images/metaphor-3-9.png"
+        "image": "images/metaphor-3-9.webp"
       },
       {
         "quote": "Some sort of explosion took place in the pit of his stomach (Rowling, 1999: 408)",
@@ -195,7 +193,7 @@ const organs = [
         "concept": "Подчеркивает внезапность и интенсивность эмоций через образ разрушения.",
         "type": "Гиперболическая, событийная (действие → эмоция)",
         "frequency": "Распространённая",
-        "image": "images/metaphor-3-10.png"
+        "image": "images/metaphor-3-10.webp"
       },
       {
         "quote": "Mouth dry, stomach lurching, Harry sprang after him, trying not to make a sound (Rowling, 1998: 25)",
@@ -205,7 +203,7 @@ const organs = [
         "concept": "Отражает связь эмоций и физиологических реакций тела через нестабильность.",
         "type": "Движенческая (нестабильность → эмоция), сравнительная",
         "frequency": "Редкая",
-        "image": "images/metaphor-3-11.png"
+        "image": "images/metaphor-3-11.webp"
       },
       {
         "quote": "Harry ran up the hall into the kitchen and felt his stomach disappear (Rowling, 1998: 25)",
@@ -215,7 +213,7 @@ const organs = [
         "concept": "Связывает экстремальный страх с ощущением потери центра тяжести.",
         "type": "Гиперболическая, событийная (исчезновение → эмоция)",
         "frequency": "Редкая",
-        "image": "images/metaphor-3-12.png"
+        "image": "images/metaphor-3-12.webp"
       },
       {
         "quote": "He had the horrible sensation that something very large was fighting to get out of his stomach (Rowling, 1999: 326)",
@@ -225,7 +223,7 @@ const organs = [
         "concept": "Персонифицирует эмоции, делая их осязаемыми и неконтролируемыми.",
         "type": "Анималистическая (страх = живое существо), гиперболическая",
         "frequency": "Авторская",
-        "image": "images/metaphor-3-13.png"
+        "image": "images/metaphor-3-13.webp"
       },
       {
         "quote": "Trying to ignore the sinking feeling of disappointment in his stomach… (Rowling, 2000: 172)",
@@ -235,7 +233,7 @@ const organs = [
         "concept": "Передаёт ощущение эмоционального истощения через образ погружения.",
         "type": "Движенческая (погружение → эмоция), сравнительная",
         "frequency": "Устойчивая",
-        "image": "images/metaphor-3-14.png"
+        "image": "images/metaphor-3-14.webp"
       }
     ],
     "analysis": {
@@ -247,7 +245,7 @@ const organs = [
     "id": "heart",
     "name": "Сердце",
     "englishName": "Heart",
-    "image": "images/organ-4.png",
+    "image": "images/organ-4.webp",
     "description": {
       "ru": "Центр любви и боли",
       "en": "Center of love and pain"
@@ -261,7 +259,7 @@ const organs = [
         "concept": "Восприятие «вверх» как положительного (радость, успех) и «вниз» как отрицательного (грусть, поражение) подтверждает концепцию UP IS GOOD, DOWN IS BAD (Lakoff & Johnson)",
         "type": "Движенческая (падение → эмоция), устойчивая",
         "frequency": "Высокая",
-        "image": "images/metaphor-4-1.png"
+        "image": "images/metaphor-4-1.webp"
       },
       {
         "quote": "His heart felt lighter than air (Rowling, 2000: 315) / His heart was lighter than it had been in a month (Rowling, 1998: 270) / Harry's heart lightened considerably (Rowling, 1998: 92)",
@@ -271,7 +269,7 @@ const organs = [
         "concept": "Противоположность метафоре «heart sinking»: если sinking означает упадок духа, то lightening символизирует освобождение от тревог и негативных эмоций",
         "type": "Пространственная (легкость → эмоция), устойчивая",
         "frequency": "Высокая",
-        "image": "images/metaphor-4-2.png"
+        "image": "images/metaphor-4-2.webp"
       },
       {
         "quote": "His heart doing a kind of drum-roll in his chest (Rowling, 1999: 441)",
@@ -281,7 +279,7 @@ const organs = [
         "concept": "Связь звукового образа и эмоций: сильное волнение передается через звук барабана, что усиливает восприятие тревожности",
         "type": "Звуковая (ритм → эмоция), сравнительная",
         "frequency": "Средняя",
-        "image": "images/metaphor-4-3.png"
+        "image": "images/metaphor-4-3.webp"
       },
       {
         "quote": "His heart gave a leap (Rowling, 1997: 29)",
@@ -291,7 +289,7 @@ const organs = [
         "concept": "Сравнение с устойчивыми выражениями to give a smile, to give a laugh, где конструкция give + Noun усиливает эмоциональную окраску",
         "type": "Кинетическая (резкое движение → эмоция), сравнительная",
         "frequency": "Средняя",
-        "image": "images/metaphor-4-4.png"
+        "image": "images/metaphor-4-4.webp"
       },
       {
         "quote": "Harry picked it up and stared at it, his heart twanging like a giant elastic band (Rowling, 1997: 42)",
@@ -301,7 +299,7 @@ const organs = [
         "concept": "Глагол twang передает ощущение внезапного напряжения, подобного натянутой струне",
         "type": "Акустическая (звук → эмоция), сравнительная",
         "frequency": "Средняя",
-        "image": "images/metaphor-4-5.png"
+        "image": "images/metaphor-4-5.webp"
       },
       {
         "quote": "His heart thudded painfully (Rowling, 1999: 317)",
@@ -311,7 +309,7 @@ const organs = [
         "concept": "Использование звука (thud) как физической реакции на стресс усиливает восприятие страха",
         "type": "Акустическая (звук → эмоция), устойчивая",
         "frequency": "Высокая",
-        "image": "images/metaphor-4-6.png"
+        "image": "images/metaphor-4-6.webp"
       },
       {
         "quote": "His heart was pounding like a hammer (Rowling, 1999: 308)",
@@ -321,7 +319,7 @@ const organs = [
         "concept": "Сравнение с сильным ударяющим предметом усиливает ощущение неконтролируемого страха",
         "type": "Звуковая (ритм → эмоция), сравнительная",
         "frequency": "Средняя",
-        "image": "images/metaphor-4-7.png"
+        "image": "images/metaphor-4-7.webp"
       },
       {
         "quote": "His heart was racing (Rowling, 1999: 320)",
@@ -331,7 +329,7 @@ const organs = [
         "concept": "Связь движения и эмоций: сердце представлено как нечто несущееся вперед в неконтролируемом порыве",
         "type": "Движенческая (быстрое движение → эмоция), устойчивая",
         "frequency": "Высокая",
-        "image": "images/metaphor-4-8.png"
+        "image": "images/metaphor-4-8.webp"
       }
     ],
     "analysis": {
@@ -343,7 +341,7 @@ const organs = [
     "id": "chest",
     "name": "Грудь",
     "englishName": "Chest",
-    "image": "images/organ-5.png",
+    "image": "images/organ-5.webp",
     "description": {
       "ru": "Центр эмоционального напряжения",
       "en": "Center of emotional tension"
@@ -357,7 +355,7 @@ const organs = [
         "concept": "Образ 'dam' (плотина, перегородка) символизирует внутренний барьер, сдерживающий эмоции. Прорыв этого барьера означает потерю контроля над чувствами.",
         "type": "Материальная (преграда → эмоция), гиперболическая",
         "frequency": "Редкая",
-        "image": "images/metaphor-5-1.png"
+        "image": "images/metaphor-5-1.webp"
       },
       {
         "quote": "The tight, tense knot in his chest seemed to ease slightly. (Rowling, 2000: 19)",
@@ -367,7 +365,7 @@ const organs = [
         "concept": "Метафора передает ощущение скованности и сжатости, свойственной тревоге. Ослабление 'узла' символизирует постепенное улучшение эмоционального состояния.",
         "type": "Сенсорная (напряжение → эмоция), динамическая",
         "frequency": "Распространённая",
-        "image": "images/metaphor-5-2.png"
+        "image": "images/metaphor-5-2.webp"
       }
     ],
     "analysis": {
@@ -379,7 +377,7 @@ const organs = [
     "id": "legs",
     "name": "Ноги",
     "englishName": "Legs",
-    "image": "images/organ-6.png",
+    "image": "images/organ-6.webp",
     "description": {
       "ru": "Центр физической устойчивости",
       "en": "Center of physical stability"
@@ -393,7 +391,7 @@ const organs = [
         "concept": "В русском языке аналог — 'подкосились ноги'.",
         "type": "Сенсорная (жидкость → слабость), сравнительная",
         "frequency": "Редкая",
-        "image": "images/metaphor-6-1.png"
+        "image": "images/metaphor-6-1.webp"
       },
       {
         "quote": "Some of the feelings started coming back to his legs. (Rowling, 1999: 380)",
@@ -403,7 +401,7 @@ const organs = [
         "concept": "Используется концепция физического оцепенения как реакции на страх. В русском языке аналог — 'пришел в себя'.",
         "type": "Фазовая (возвращение → восстановление эмоций), динамическая",
         "frequency": "Средняя",
-        "image": "images/metaphor-6-2.png"
+        "image": "images/metaphor-6-2.webp"
       }
     ],
     "analysis": {
@@ -413,46 +411,94 @@ const organs = [
   }
 ];
 
+/* Текст окна «О проекте» на двух языках: вступление, блоки со списками и заключение.
+   Ключи ru/en совпадают с кодами языков в state.lang. */
 const about = {
-  "title": "О проекте",
-  "intro": "Это научное исследование посвящено изучению метафор, связанных с частями тела, в английском языке на материале романов Дж. К. Роулинг о Гарри Поттере.",
-  "blocks": [
-    {
-      "title": "Цель исследования",
-      "items": [
-        "Классификация и описание метафор, передающих душевные состояния человека.",
-        "Анализ механизмов метафоризации эмоций через образы частей тела."
-      ]
-    },
-    {
-      "title": "Основные объекты исследования",
-      "items": [
-        "Метафоры с лексемами stomach, inside(s), heart, chest, face, head/brain, leg.",
-        "31 пример из 4 книг о Гарри Поттере."
-      ]
-    },
-    {
-      "title": "Ключевые находки",
-      "items": [
-        "Наиболее часто используются метафоры с stomach — 14 примеров.",
-        "Затем идут heart (8), face (3) и другие части тела.",
-        "Желудок чаще всего связан с тревогой и страхом.",
-        "Сердце — с радостью и разочарованием."
-      ]
-    },
-    {
-      "title": "Практическое применение",
-      "items": [
-        "Для улучшения понимания художественных текстов.",
-        "В образовательных целях (Reading for Pleasure).",
-        "Для проектов «Читающая школа» и «Читающая нация» в Казахстане."
-      ]
-    }
-  ],
-  "outro": "Этот сайт создан как интерактивное приложение к исследованию, чтобы наглядно представить результаты, облегчить понимание метафор для учащихся, предоставить конкретные примеры использования метафор и проиллюстрировать связь между физическими и эмоциональными состояниями."
+  ru: {
+    title: 'О проекте',
+    intro:
+      'Это научное исследование посвящено изучению метафор, связанных с частями тела, в английском языке на материале романов Дж. К. Роулинг о Гарри Поттере.',
+    blocks: [
+      {
+        title: 'Цель исследования',
+        items: [
+          'Классификация и описание метафор, передающих душевные состояния человека.',
+          'Анализ механизмов метафоризации эмоций через образы частей тела.',
+        ],
+      },
+      {
+        title: 'Основные объекты исследования',
+        items: [
+          'Метафоры с лексемами stomach, inside(s), heart, chest, face, head/brain, leg.',
+          '31 пример из 4 книг о Гарри Поттере.',
+        ],
+      },
+      {
+        title: 'Ключевые находки',
+        items: [
+          'Наиболее часто используются метафоры с stomach — 14 примеров.',
+          'Затем идут heart (8), face (3) и другие части тела.',
+          'Желудок чаще всего связан с тревогой и страхом.',
+          'Сердце — с радостью и разочарованием.',
+        ],
+      },
+      {
+        title: 'Практическое применение',
+        items: [
+          'Для улучшения понимания художественных текстов.',
+          'В образовательных целях (Reading for Pleasure).',
+          'Для проектов «Читающая школа» и «Читающая нация» в Казахстане.',
+        ],
+      },
+    ],
+    outro:
+      'Этот сайт создан как интерактивное приложение к исследованию, чтобы наглядно представить результаты, облегчить понимание метафор для учащихся, предоставить конкретные примеры использования метафор и проиллюстрировать связь между физическими и эмоциональными состояниями.',
+  },
+  en: {
+    title: 'About the project',
+    intro:
+      "This research study explores metaphors connected with body parts in the English language, based on J. K. Rowling's Harry Potter novels.",
+    blocks: [
+      {
+        title: 'Purpose of the study',
+        items: [
+          "Classify and describe metaphors that convey a person's emotional states.",
+          'Analyse how emotions are metaphorised through images of body parts.',
+        ],
+      },
+      {
+        title: 'Main objects of the study',
+        items: [
+          'Metaphors with the lexemes stomach, inside(s), heart, chest, face, head/brain, leg.',
+          '31 examples from 4 Harry Potter books.',
+        ],
+      },
+      {
+        title: 'Key findings',
+        items: [
+          'Metaphors with stomach are the most frequent — 14 examples.',
+          'They are followed by heart (8), face (3) and other body parts.',
+          'Stomach is most often associated with anxiety and fear.',
+          'Heart — with joy and disappointment.',
+        ],
+      },
+      {
+        title: 'Practical application',
+        items: [
+          'To improve the understanding of literary texts.',
+          'For educational purposes (Reading for Pleasure).',
+          'For the "Reading School" and "Reading Nation" projects in Kazakhstan.',
+        ],
+      },
+    ],
+    outro:
+      'This website was created as an interactive companion to the study: to present the results clearly, make the metaphors easier for students to understand, provide concrete examples of their use and illustrate the connection between physical and emotional states.',
+  },
 };
 
-/* 2. Подписи интерфейса */
+/* 2. Подписи интерфейса.
+   UI — слова, которые подставляются в собранную разметку;
+   MESSAGES — тексты ошибок валидации формы. */
 const UI = {
   ru: {
     analysis: 'Анализ',
@@ -468,6 +514,7 @@ const UI = {
     cardAlt: (name) => `Иллюстрация органа «${name}»`,
     themeDark: 'Включить тёмную тему',
     themeLight: 'Включить светлую тему',
+    closeLabel: 'Закрыть окно',
   },
   en: {
     analysis: 'Analysis',
@@ -483,9 +530,11 @@ const UI = {
     cardAlt: (name) => `Illustration of the organ "${name}"`,
     themeDark: 'Switch to dark theme',
     themeLight: 'Switch to light theme',
+    closeLabel: 'Close window',
   },
 };
 
+/* Тексты ошибок формы на двух языках; ключи совпадают с именами полей */
 const MESSAGES = {
   ru: {
     name: 'Введите имя — минимум 2 символа.',
@@ -501,7 +550,9 @@ const MESSAGES = {
   },
 };
 
-/* 3. Состояние: язык и тема запоминаются в localStorage */
+/* 3. Состояние: язык и тема запоминаются в localStorage.
+   read/save — безопасные обёртки: в приватном режиме браузер может
+   запретить доступ к хранилищу, и сайт должен продолжать работать. */
 function read(key) {
   try {
     return localStorage.getItem(key);
@@ -518,11 +569,13 @@ function save(key, value) {
   }
 }
 
+/* Начальные настройки: сохранённые значения или русский язык и светлая тема */
 const state = {
   lang: read('lang') === 'en' ? 'en' : 'ru',
   theme: read('theme') === 'dark' ? 'dark' : 'light',
 };
 
+/* Узлы, к которым обращается вся дальнейшая логика */
 const grid = document.getElementById('organs-grid');
 const modals = document.getElementById('modals');
 const langButton = document.querySelector('[data-action="toggle-lang"]');
@@ -530,7 +583,9 @@ const themeButton = document.querySelector('[data-action="toggle-theme"]');
 const form = document.getElementById('feedback-form');
 const success = document.querySelector('[data-success]');
 
-/* 4. Сборка разметки */
+/* 4. Сборка разметки: функции возвращают HTML-строки, render() вставляет их в страницу */
+
+/* Экранирует текст перед вставкой в HTML, чтобы кавычки и теги из данных не ломали разметку */
 function esc(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -539,11 +594,14 @@ function esc(value) {
     .replace(/"/g, '&quot;');
 }
 
-function cardHTML(organ, t) {
+/* Карточка органа на главной: ссылка, которая открывает окно через data-modal.
+   Класс reveal и задержка index * 60 мс дают плавное появление карточек по очереди. */
+function cardHTML(organ, t, index = 0) {
   const name = state.lang === 'en' ? organ.englishName : organ.name;
 
   return `
-    <a class="organ-card" href="#modal-${organ.id}" data-modal="modal-${organ.id}">
+    <a class="organ-card reveal" style="--reveal-delay: ${index * 60}ms"
+      href="#modal-${organ.id}" data-modal="modal-${organ.id}">
       <img class="organ-card__icon" src="${organ.image}" alt="${esc(t.cardAlt(name))}"
         width="72" height="72" loading="lazy">
       <span class="organ-card__name">${esc(name)}</span>
@@ -551,6 +609,7 @@ function cardHTML(organ, t) {
     </a>`;
 }
 
+/* Одна метафора: цитата с иллюстрацией и шесть строк разбора с подписями из UI.labels */
 function metaphorHTML(metaphor, t) {
   const fields = ['emotion', 'imagery', 'structure', 'concept', 'type', 'frequency'];
   const rows = fields
@@ -574,6 +633,7 @@ function metaphorHTML(metaphor, t) {
     </li>`;
 }
 
+/* Окно органа: шапка, общий анализ и список всех его метафор */
 function organModalHTML(organ, t) {
   const name = state.lang === 'en' ? organ.englishName : organ.name;
   const id = `modal-${organ.id}`;
@@ -585,7 +645,7 @@ function organModalHTML(organ, t) {
       <div class="modal__overlay" data-close></div>
 
       <div class="modal__dialog">
-        <button class="modal__close" type="button" data-close aria-label="Закрыть окно"
+        <button class="modal__close" type="button" data-close aria-label="${esc(t.closeLabel)}"
           data-aria-ru="Закрыть окно" data-aria-en="Close window">&times;</button>
 
         <header class="modal__head">
@@ -611,8 +671,10 @@ function organModalHTML(organ, t) {
     </section>`;
 }
 
-function aboutHTML() {
-  const blocks = about.blocks
+/* Окно «О проекте»: собирается из объекта about для текущего языка */
+function aboutHTML(t) {
+  const data = about[state.lang];
+  const blocks = data.blocks
     .map(
       (block) => `
         <h3 class="modal__section-title">${esc(block.title)}</h3>
@@ -628,24 +690,97 @@ function aboutHTML() {
       <div class="modal__overlay" data-close></div>
 
       <div class="modal__dialog">
-        <button class="modal__close" type="button" data-close aria-label="Закрыть окно"
+        <button class="modal__close" type="button" data-close aria-label="${esc(t.closeLabel)}"
           data-aria-ru="Закрыть окно" data-aria-en="Close window">&times;</button>
 
-        <h2 class="modal__title modal__title--center" id="about-title">${esc(about.title)}</h2>
-        <p class="modal__text">${esc(about.intro)}</p>
+        <h2 class="modal__title modal__title--center" id="about-title">${esc(data.title)}</h2>
+        <p class="modal__text">${esc(data.intro)}</p>
         ${blocks}
-        <p class="modal__text">${esc(about.outro)}</p>
+        <p class="modal__text">${esc(data.outro)}</p>
       </div>
     </section>`;
 }
 
+/* Перерисовывает карточки и окна под текущий язык; вызывается при запуске и смене языка */
 function render() {
   const t = UI[state.lang];
-  grid.innerHTML = organs.map((organ) => cardHTML(organ, t)).join('');
-  modals.innerHTML = organs.map((organ) => organModalHTML(organ, t)).join('') + aboutHTML();
+  grid.innerHTML = organs.map((organ, index) => cardHTML(organ, t, index)).join('');
+  modals.innerHTML =
+    organs.map((organ) => organModalHTML(organ, t)).join('') + aboutHTML(t);
+  observeReveals();
 }
 
-/* 5. Язык и тема */
+/* 4.1. Появление блоков при прокрутке.
+   Элементы с классом .reveal получают .is-visible, когда попадают в область видимости.
+   Если IntersectionObserver не поддерживается, показываем всё сразу. */
+const revealObserver =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      )
+    : null;
+
+function observeReveals() {
+  const items = document.querySelectorAll('.reveal:not(.is-visible)');
+
+  if (!revealObserver) {
+    items.forEach((item) => item.classList.add('is-visible'));
+    return;
+  }
+
+  items.forEach((item) => revealObserver.observe(item));
+}
+
+/* 4.2. Подсветка активного раздела в верхнем меню при прокрутке страницы */
+const navLinks = [...document.querySelectorAll('.topnav__link')];
+const navSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+function setActiveNav(id) {
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute('href') === `#${id}`;
+    link.classList.toggle('is-active', isActive);
+
+    if (isActive) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+if ('IntersectionObserver' in window && navSections.length > 0) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveNav(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
+  );
+
+  navSections.forEach((section) => navObserver.observe(section));
+}
+
+/* Клик по ссылке меню подсвечивает её сразу, не дожидаясь прокрутки */
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => setActiveNav(link.getAttribute('href').slice(1)));
+});
+
+/* 5. Язык и тема.
+   applyLang переводит статичную разметку по data-атрибутам,
+   updateThemeButton и applyTheme отвечают за кнопку темы и data-theme у body. */
 function applyLang() {
   const isEn = state.lang === 'en';
   document.documentElement.lang = state.lang;
@@ -671,6 +806,7 @@ function applyLang() {
   updateThemeButton();
 }
 
+/* Иконка, aria-pressed и подпись кнопки темы зависят от темы и текущего языка */
 function updateThemeButton() {
   const isDark = state.theme === 'dark';
   const t = UI[state.lang];
@@ -680,15 +816,19 @@ function updateThemeButton() {
   themeButton.setAttribute('aria-label', isDark ? t.themeLight : t.themeDark);
 }
 
+/* Тема хранится в data-theme у body: от этого атрибута зависят CSS-переменные */
 function applyTheme() {
   document.body.dataset.theme = state.theme;
   updateThemeButton();
 }
 
-/* 6. Модальные окна */
+/* 6. Модальные окна.
+   activeModal — открытое сейчас окно (нужно для Escape и ловушки фокуса),
+   lastFocused — элемент, на который вернём фокус после закрытия. */
 let activeModal = null;
 let lastFocused = null;
 
+/* Открывает окно по id; opener — кнопка или ссылка, с которой пришли */
 function openModal(id, opener) {
   const modal = document.getElementById(id);
 
@@ -717,6 +857,7 @@ function openModal(id, opener) {
   }
 }
 
+/* Закрывает окно и по умолчанию возвращает фокус туда, откуда его открыли */
 function closeModal(restoreFocus = true) {
   if (!activeModal) {
     return;
@@ -732,6 +873,7 @@ function closeModal(restoreFocus = true) {
   }
 }
 
+/* Делегирование кликов: data-modal открывает окно, data-close закрывает */
 document.addEventListener('click', (event) => {
   const opener = event.target.closest('[data-modal]');
 
@@ -747,6 +889,7 @@ document.addEventListener('click', (event) => {
   }
 });
 
+/* Escape закрывает окно, Tab не выпускает фокус за его пределы (ловушка фокуса) */
 document.addEventListener('keydown', (event) => {
   if (!activeModal) {
     return;
@@ -761,6 +904,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
 
+  // Только видимые элементы: скрытые поля не должны получать фокус
   const focusable = [...activeModal.querySelectorAll('a[href], button, input, textarea')].filter(
     (element) => element.offsetParent !== null
   );
@@ -781,7 +925,9 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-/* 7. Форма обратной связи */
+/* 7. Форма обратной связи: проверка полей и сохранение сообщений в localStorage */
+
+/* Снимает подсветку ошибок и очищает тексты под полями */
 function clearErrors() {
   form.querySelectorAll('[aria-invalid]').forEach((element) => {
     element.removeAttribute('aria-invalid');
@@ -792,6 +938,7 @@ function clearErrors() {
   });
 }
 
+/* Приводит окно к исходному виду при открытии: пустая форма, без ошибок */
 function resetFeedback() {
   form.reset();
   form.hidden = false;
@@ -799,6 +946,7 @@ function resetFeedback() {
   clearErrors();
 }
 
+/* Читает сохранённые сообщения; повреждённые данные считаем пустым списком */
 function readFeedback() {
   try {
     const data = JSON.parse(read('feedback') || '[]');
@@ -808,12 +956,14 @@ function readFeedback() {
   }
 }
 
+/* Добавляет новое сообщение с датой отправки к уже сохранённым */
 function saveFeedback(values) {
   const saved = readFeedback();
   saved.push({ ...values, date: new Date().toISOString() });
   save('feedback', JSON.stringify(saved));
 }
 
+/* Отправка: проверяем поля и либо показываем ошибки, либо сохраняем и благодарим */
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   clearErrors();
@@ -855,6 +1005,7 @@ form.addEventListener('submit', (event) => {
       }
     });
 
+    // Фокус на первое поле с ошибкой, чтобы пользователь сразу увидел, что исправить
     form.elements[errors[0].field].focus();
     return;
   }
@@ -879,7 +1030,7 @@ form.addEventListener('input', (event) => {
   }
 });
 
-/* 8. Запуск */
+/* 8. Запуск: обработчики кнопок и первая отрисовка страницы */
 themeButton.addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   save('theme', state.theme);
@@ -887,11 +1038,13 @@ themeButton.addEventListener('click', () => {
 });
 
 langButton.addEventListener('click', () => {
+  // Окна после смены языка перерисуются, поэтому закрываем текущее без возврата фокуса
   closeModal(false);
   state.lang = state.lang === 'ru' ? 'en' : 'ru';
   save('lang', state.lang);
   applyLang();
 });
 
+/* Первичная отрисовка: applyLang строит карточки и окна, applyTheme включает сохранённую тему */
 applyLang();
 applyTheme();

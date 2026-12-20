@@ -5,24 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Исследование метафор частей тела в романах Дж. К. Роулинг о Гарри Поттере: как через лицо, голову, желудок, сердце, грудь и ноги передаются эмоции.">
   <meta name="keywords" content="метафора, части тела, эмоции, Гарри Поттер, лингвистика, веб-сайт">
-  <meta name="author" content="Учебный проект ✌️">
-  <title>Метафорическое тело эмоций</title>
+  <meta name="author" content="Учебный проект">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Метафорическое тело эмоций — метафоры частей тела в английском языке</title>
 
-  <link rel="stylesheet" href="style.css">
+  <!-- Канонический адрес и карточка для соцсетей (Open Graph) -->
+  <link rel="canonical" href="https://zodiac454.github.io/my-web-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Метафорическое тело эмоций">
+  <meta property="og:description" content="Как в английском языке через образы частей тела передаются эмоции — на материале романов Дж. К. Роулинг о Гарри Поттере.">
+  <meta property="og:url" content="https://zodiac454.github.io/my-web-site/">
+  <meta property="og:image" content="https://zodiac454.github.io/my-web-site/screenshot.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Иконки сайта: ICO для браузеров, PNG для вкладок и apple-touch-icon для iOS -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Класс js включает анимации появления; без JavaScript контент остаётся видимым -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="style.min.css">
 </head>
-<body class="page">
+<body class="page" id="top">
+  <!-- Ссылка для клавиатуры: видна только при фокусе и ведёт сразу к карточкам -->
   <a class="skip-link" href="#organs" data-ru="Перейти к содержанию" data-en="Skip to content">
     Перейти к содержанию
   </a>
 
-  <!-- Шапка сайта -->
+  <!--
+    Верхняя панель: закреплена при прокрутке.
+    Содержит логотип, меню по разделам страницы и переключатели языка и темы.
+  -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a
+        class="brand"
+        href="#top"
+        aria-label="Метафорическое тело эмоций — наверх"
+        data-aria-ru="Метафорическое тело эмоций — наверх"
+        data-aria-en="The Metaphorical Body of Emotions — back to top"
+      >
+        <img class="brand__logo" src="images/logo.webp" alt="" width="36" height="36">
+        <span class="brand__text" data-ru="Метафорическое тело эмоций" data-en="The Metaphorical Body of Emotions">
+          Метафорическое тело эмоций
+        </span>
+      </a>
+
+      <nav
+        class="topnav"
+        aria-label="Основная навигация"
+        data-aria-ru="Основная навигация"
+        data-aria-en="Main navigation"
+      >
+        <a class="topnav__link" href="#study" data-ru="О исследовании" data-en="About the study">О исследовании</a>
+        <a class="topnav__link" href="#organs" data-ru="Части тела" data-en="Body parts">Части тела</a>
+        <a class="topnav__link" href="#method" data-ru="Методика" data-en="Method">Методика</a>
+        <a class="topnav__link" href="#contact" data-ru="Обратная связь" data-en="Contact">Обратная связь</a>
+      </nav>
+
+      <!-- Текст кнопки языка и aria-label кнопки темы обновляет script.js -->
+      <div class="topbar__controls">
+        <button class="toolbar__btn toolbar__btn--compact" type="button" data-action="toggle-lang" aria-pressed="false">
+          EN English
+        </button>
+        <button
+          class="toolbar__btn toolbar__btn--accent toolbar__btn--compact"
+          type="button"
+          data-action="toggle-theme"
+          aria-label="Включить тёмную тему"
+          aria-pressed="false"
+        >
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!--
+    Первый экран (hero).
+    Все двуязычные тексты продублированы в data-ru и data-en;
+    script.js подставляет нужный вариант при переключении языка.
+  -->
   <header class="header">
     <div class="container">
-      <p class="header__eyebrow" data-ru="😎 Исследование · Дж. К. Роулинг 🫠" data-en="😎 Research · J. K. Rowling 🫠">
-        😎 Исследование · Дж. К. Роулинг 🫠
+      <p class="header__eyebrow" data-ru="Исследование · Дж. К. Роулинг" data-en="Research · J. K. Rowling">
+        Исследование · Дж. К. Роулинг
       </p>
-      <h1 class="header__title" data-ru="🤞 Метафорическое тело эмоций ✌️" data-en="🤞 The Metaphorical Body of Emotions ✌️">
-        🤞 Метафорическое тело эмоций ✌️
+      <h1 class="header__title" data-ru="Метафорическое тело эмоций" data-en="The Metaphorical Body of Emotions">
+        Метафорическое тело эмоций
       </h1>
       <p
         class="header__subtitle"
@@ -32,20 +105,22 @@
         использование частей тела в передаче душевных состояний в английском языке
       </p>
 
-      <nav
+      <!-- Кнопки действий: переход к карточкам, окна проекта и ссылка на первоисточник -->
+      <div
         class="toolbar"
+        role="group"
         aria-label="Управление сайтом"
         data-aria-ru="Управление сайтом"
         data-aria-en="Site controls"
       >
+        <a class="toolbar__btn toolbar__btn--primary" href="#organs" data-ru="🔍 Смотреть части тела" data-en="🔍 Explore body parts">
+          🔍 Смотреть части тела
+        </a>
         <button class="toolbar__btn" type="button" data-modal="about" data-ru="ℹ️ О проекте" data-en="ℹ️ About">
           ℹ️ О проекте
         </button>
         <button class="toolbar__btn" type="button" data-modal="feedback" data-ru="✉️ Обратная связь" data-en="✉️ Feedback">
           ✉️ Обратная связь
-        </button>
-        <button class="toolbar__btn" type="button" data-action="toggle-lang" aria-pressed="false">
-          EN English
         </button>
         <a
           class="toolbar__btn"
@@ -57,27 +132,259 @@
         >
           📄 Первоисточник
         </a>
-        <button
-          class="toolbar__btn toolbar__btn--accent"
-          type="button"
-          data-action="toggle-theme"
-          aria-label="Включить тёмную тему"
-          aria-pressed="false"
-        >
-          ☀️
-        </button>
-      </nav>
+      </div>
+
+      <!-- Ключевые цифры исследования -->
+      <ul
+        class="stats"
+        aria-label="Ключевые цифры исследования"
+        data-aria-ru="Ключевые цифры исследования"
+        data-aria-en="Key figures of the study"
+      >
+        <li class="stats__item">
+          <span class="stats__value">6</span>
+          <span class="stats__label" data-ru="частей тела" data-en="body parts">частей тела</span>
+        </li>
+        <li class="stats__item">
+          <span class="stats__value">31</span>
+          <span class="stats__label" data-ru="метафора" data-en="metaphors">метафора</span>
+        </li>
+        <li class="stats__item">
+          <span class="stats__value">4</span>
+          <span class="stats__label" data-ru="книги о Гарри Поттере" data-en="Harry Potter books">книги о Гарри Поттере</span>
+        </li>
+        <li class="stats__item">
+          <span class="stats__value">2</span>
+          <span class="stats__label" data-ru="языка интерфейса" data-en="interface languages">языка интерфейса</span>
+        </li>
+      </ul>
     </div>
   </header>
 
-  <!-- Карточки органов. Содержимое собирает script.js -->
   <main class="main">
+    <!-- Блок 1. О исследовании -->
+    <section class="section section--alt" id="study" aria-labelledby="about-section-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow" data-ru="О исследовании" data-en="About the study">О исследовании</p>
+          <h2
+            class="section__title"
+            id="about-section-title"
+            data-ru="Как части тела говорят об эмоциях"
+            data-en="How body parts speak about emotions"
+          >
+            Как части тела говорят об эмоциях
+          </h2>
+          <p
+            class="section__lead"
+            data-ru="Исследование показывает, как в английском языке душевные состояния передаются через образы лица, головы, желудка, сердца, груди и ног — на материале романов Дж. К. Роулинг о Гарри Поттере."
+            data-en="The study shows how emotional states are conveyed in English through images of the face, head, stomach, heart, chest and legs — based on J. K. Rowling's Harry Potter novels."
+          >
+            Исследование показывает, как в английском языке душевные состояния передаются через образы лица, головы,
+            желудка, сердца, груди и ног — на материале романов Дж. К. Роулинг о Гарри Поттере.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__icon" aria-hidden="true">🎯</span>
+            <h3 class="feature__title" data-ru="Цель" data-en="Goal">Цель</h3>
+            <p
+              class="feature__text"
+              data-ru="Классифицировать и описать метафоры, которые передают душевные состояния, и разобрать механизмы их образования."
+              data-en="Classify and describe metaphors that convey emotional states, and analyse how they are formed."
+            >
+              Классифицировать и описать метафоры, которые передают душевные состояния, и разобрать механизмы их
+              образования.
+            </p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon" aria-hidden="true">📚</span>
+            <h3 class="feature__title" data-ru="Материал" data-en="Material">Материал</h3>
+            <p
+              class="feature__text"
+              data-ru="31 пример из четырёх романов Дж. К. Роулинг о Гарри Поттере."
+              data-en="31 example from four J. K. Rowling novels about Harry Potter."
+            >
+              31 пример из четырёх романов Дж. К. Роулинг о Гарри Поттере.
+            </p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon" aria-hidden="true">🫀</span>
+            <h3 class="feature__title" data-ru="Главная находка" data-en="Key finding">Главная находка</h3>
+            <p
+              class="feature__text"
+              data-ru="Чаще всего эмоции передаются через желудок — 14 примеров. На втором месте сердце — 8 примеров: желудок чаще связан с тревогой и страхом, сердце — с радостью и разочарованием."
+              data-en="Emotions are most often conveyed through the stomach — 14 examples. The heart comes second with 8 examples: the stomach is more often linked to anxiety and fear, the heart — to joy and disappointment."
+            >
+              Чаще всего эмоции передаются через желудок — 14 примеров. На втором месте сердце — 8 примеров: желудок
+              чаще связан с тревогой и страхом, сердце — с радостью и разочарованием.
+            </p>
+          </article>
+
+          <article class="feature reveal">
+            <span class="feature__icon" aria-hidden="true">🧩</span>
+            <h3 class="feature__title" data-ru="Подход" data-en="Approach">Подход</h3>
+            <p
+              class="feature__text"
+              data-ru="Каждая метафора разобрана по шести параметрам: эмоция, образность, синтаксическая структура, концептуальный анализ, тип и частотность."
+              data-en="Every metaphor is analysed in six dimensions: emotion, imagery, syntactic structure, conceptual analysis, type and frequency."
+            >
+              Каждая метафора разобрана по шести параметрам: эмоция, образность, синтаксическая структура,
+              концептуальный анализ, тип и частотность.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2. Каталог частей тела: карточки собирает script.js из массива organs -->
     <section class="organs" id="organs" aria-labelledby="organs-title">
       <div class="container">
-        <h2 class="visually-hidden" id="organs-title" data-ru="Части тела" data-en="Body parts">
-          Части тела
-        </h2>
+        <div class="section__head reveal">
+          <p class="section__eyebrow" data-ru="Каталог метафор" data-en="Metaphor catalogue">Каталог метафор</p>
+          <h2 class="section__title" id="organs-title" data-ru="Выберите часть тела" data-en="Choose a body part">
+            Выберите часть тела
+          </h2>
+          <p
+            class="section__lead"
+            data-ru="Нажмите на карточку — откроется окно с общим анализом и всеми метафорами выбранной части тела."
+            data-en="Click a card to open the analysis and all metaphors for that body part."
+          >
+            Нажмите на карточку — откроется окно с общим анализом и всеми метафорами выбранной части тела.
+          </p>
+        </div>
         <div class="organs__grid" id="organs-grid"></div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Методика: шесть полей разбора метафоры -->
+    <section class="section section--alt" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow" data-ru="Методика" data-en="Method">Методика</p>
+          <h2
+            class="section__title"
+            id="method-title"
+            data-ru="Из чего состоит разбор метафоры"
+            data-en="What each metaphor analysis includes"
+          >
+            Из чего состоит разбор метафоры
+          </h2>
+          <p
+            class="section__lead"
+            data-ru="Каждая метафора в карточке сопровождается шестью полями — они помогают увидеть, как телесное ощущение превращается в эмоцию."
+            data-en="Every metaphor comes with six fields that show how a bodily sensation turns into an emotion."
+          >
+            Каждая метафора в карточке сопровождается шестью полями — они помогают увидеть, как телесное ощущение
+            превращается в эмоцию.
+          </p>
+        </div>
+
+        <ol class="method-grid">
+          <li class="method-card reveal">
+            <span class="method-card__num" aria-hidden="true">01</span>
+            <h3 class="method-card__title" data-ru="Эмоция" data-en="Emotion">Эмоция</h3>
+            <p
+              class="method-card__text"
+              data-ru="Какое душевное состояние передаёт метафора: страх, тревогу, радость, разочарование."
+              data-en="Which emotional state the metaphor conveys: fear, anxiety, joy, disappointment."
+            >
+              Какое душевное состояние передаёт метафора: страх, тревогу, радость, разочарование.
+            </p>
+          </li>
+
+          <li class="method-card reveal">
+            <span class="method-card__num" aria-hidden="true">02</span>
+            <h3 class="method-card__title" data-ru="Образность" data-en="Imagery">Образность</h3>
+            <p
+              class="method-card__text"
+              data-ru="Какой телесный образ помогает описать состояние: холод, тяжесть, ком в горле, пустота."
+              data-en="Which bodily image helps describe the state: cold, heaviness, a lump in the throat, emptiness."
+            >
+              Какой телесный образ помогает описать состояние: холод, тяжесть, ком в горле, пустота.
+            </p>
+          </li>
+
+          <li class="method-card reveal">
+            <span class="method-card__num" aria-hidden="true">03</span>
+            <h3 class="method-card__title" data-ru="Синтаксическая структура" data-en="Syntactic structure">
+              Синтаксическая структура
+            </h3>
+            <p
+              class="method-card__text"
+              data-ru="Как метафора построена в предложении: сравнение с as though, метафорический глагол или словосочетание."
+              data-en="How the metaphor is built in the sentence: an as though comparison, a metaphorical verb or a phrase."
+            >
+              Как метафора построена в предложении: сравнение с as though, метафорический глагол или словосочетание.
+            </p>
+          </li>
+
+          <li class="method-card reveal">
+            <span class="method-card__num" aria-hidden="true">04</span>
+            <h3 class="method-card__title" data-ru="Концептуальный анализ" data-en="Conceptual analysis">
+              Концептуальный анализ
+            </h3>
+            <p
+              class="method-card__text"
+              data-ru="Какая модель лежит в основе образа и какие аналоги есть в русском языке."
+              data-en="Which underlying model shapes the image and which equivalents exist in Russian."
+            >
+              Какая модель лежит в основе образа и какие аналоги есть в русском языке.
+            </p>
+          </li>
+
+          <li class="method-card reveal">
+            <span class="method-card__num" aria-hidden="true">05</span>
+            <h3 class="method-card__title" data-ru="Тип" data-en="Type">Тип</h3>
+            <p
+              class="method-card__text"
+              data-ru="К какому типу относится метафора: сенсорная, метонимическая, гиперболическая, сравнительная."
+              data-en="Which type the metaphor belongs to: sensory, metonymic, hyperbolic or comparative."
+            >
+              К какому типу относится метафора: сенсорная, метонимическая, гиперболическая, сравнительная.
+            </p>
+          </li>
+
+          <li class="method-card reveal">
+            <span class="method-card__num" aria-hidden="true">06</span>
+            <h3 class="method-card__title" data-ru="Частотность" data-en="Frequency">Частотность</h3>
+            <p
+              class="method-card__text"
+              data-ru="Насколько метафора типична: авторская, редкая или частая."
+              data-en="How typical the metaphor is: authorial, rare or frequent."
+            >
+              Насколько метафора типична: авторская, редкая или частая.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Блок 4. Призыв к действию: открывает окно обратной связи -->
+    <section class="cta" id="contact" aria-labelledby="contact-title">
+      <div class="container cta__inner reveal">
+        <p class="cta__eyebrow" data-ru="Обратная связь" data-en="Feedback">Обратная связь</p>
+        <h2
+          class="cta__title"
+          id="contact-title"
+          data-ru="Нашли ошибку или есть предложение?"
+          data-en="Found a mistake or have a suggestion?"
+        >
+          Нашли ошибку или есть предложение?
+        </h2>
+        <p
+          class="cta__text"
+          data-ru="Откройте форму обратной связи: она проверит поля и сохранит сообщение в вашем браузере."
+          data-en="Open the feedback form: it validates the fields and saves your message in your browser."
+        >
+          Откройте форму обратной связи: она проверит поля и сохранит сообщение в вашем браузере.
+        </p>
+        <button class="cta__btn" type="button" data-modal="feedback" data-ru="✉️ Написать нам" data-en="✉️ Write to us">
+          ✉️ Написать нам
+        </button>
       </div>
     </section>
   </main>
@@ -102,10 +409,14 @@
     </div>
   </footer>
 
-  <!-- Сюда script.js вставляет модальные окна органов и «О проекте» -->
+  <!-- Контейнер для окон органов и «О проекте»: их разметку создаёт script.js в render() -->
   <div id="modals"></div>
 
-  <!-- Модальное окно «Обратная связь» -->
+  <!--
+    Модальное окно «Обратная связь».
+    Лежит в разметке сразу, а не создаётся скриптом: так поля формы
+    существуют к моменту, когда script.js навешивает обработчики.
+  -->
   <section
     class="modal"
     id="feedback"
@@ -114,6 +425,7 @@
     aria-hidden="true"
     aria-labelledby="feedback-title"
   >
+    <!-- Затемнение: клик по нему закрывает окно (обработчик data-close в script.js) -->
     <div class="modal__overlay" data-close></div>
 
     <div class="modal__dialog modal__dialog--narrow">
@@ -139,6 +451,10 @@
         Нашли ошибку или хотите что-то предложить? Напишите нам.
       </p>
 
+      <!--
+        Пустые <p class="form__error"> — слоты для ошибок, data-error-for связывает слот с полем.
+        novalidate отключает встроенную проверку браузера: её делает script.js.
+      -->
       <form class="form" id="feedback-form" novalidate>
         <div class="form__row">
           <div class="form__field">
@@ -197,6 +513,7 @@
         <button class="form__submit" type="submit" data-ru="Отправить" data-en="Send">Отправить</button>
       </form>
 
+      <!-- Блок благодарности: показывается вместо формы после успешной отправки -->
       <div class="form__success" data-success hidden>
         <p data-ru="Спасибо! Сообщение сохранено." data-en="Thank you! Your message has been saved.">
           Спасибо! Сообщение сохранено.
@@ -211,6 +528,6 @@
   </noscript>
 
   <!-- Один обычный скрипт: без модулей и без загрузки JSON -->
-  <script src="script.js"></script>
+  <script src="script.min.js"></script>
 </body>
 </html>
